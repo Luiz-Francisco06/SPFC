@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Paulo Futebol Clube - Página Inicial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f0f0;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, #FF0000, #000000);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-left: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        nav {
+            background-color: #000;
+            padding: 10px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: #FF0000;
+        }
+        
+        .page {
+            display: none;
+            padding: 30px 0;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        h2 {
+            color: #FF0000;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .hero {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400"><rect width="800" height="400" fill="%23000"/><text x="400" y="200" font-family="Arial" font-size="40" fill="%23fff" text-anchor="middle">Imagem do Morumbi ou Escudo do SPFC</text></svg>') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #FF0000;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #cc0000;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        
+        .card {
+            flex-basis: calc(33.333% - 20px);
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: #FF0000;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+        
+        .trophy-list {
+            list-style: none;
+        }
+        
+        .trophy-list li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .trophy-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .idolos-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .idolo {
+            flex-basis: calc(25% - 20px);
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .idolo-img {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" fill="%23ddd"/><text x="75" y="85" font-family="Arial" font-size="16" fill="%23333" text-anchor="middle">Foto do Ídolo</text></svg>') no-repeat center center/cover;
+            height: 150px;
+            width: 150px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+        }
+        
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        footer {
+            background-color: #000;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .card, .idolo {
+                flex-basis: calc(50% - 20px);
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card, .idolo {
+                flex-basis: 100%;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-text">SÃO PAULO FUTEBOL CLUBE</div>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#" onclick="showPage('home')">Início</a></li>
+                <li><a href="#" onclick="showPage('history')">História</a></li>
+                <li><a href="#" onclick="showPage('titles')">Títulos</a></li>
+                <li><a href="#" onclick="showPage('idols')">Ídolos</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Página Inicial -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>MAIOR CLUBE DO BRASIL</h1>
+                <p>Tri Mundial, Tri da Libertadores e Seis Vezes Campeão Brasileiro</p>
+                <a href="#" onclick="showPage('history')" class="btn">Conheça Nossa História</a>
+            </div>
+            
+            <div class="content">
+                <div class="card">
+                    <h3>Notícias Recentes</h3>
+                    <p>Fique por dentro das últimas notícias do Tricolor Paulista.</p>
+                    <p>Próximo jogo: São Paulo x Corinthians - Campeonato Brasileiro</p>
+                    <a href="#">Leia mais</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Próximos Jogos</h3>
+                    <p>São Paulo x Corinthians - Brasileirão Série A</p>
+                    <p>São Paulo x Palmeiras - Brasileirão Série A</p>
+                    <p>Flamengo x São Paulo - Brasileirão Série A</p>
+                    <a href="#">Ver calendário completo</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Elenco Atual</h3>
+                    <p>Conheça os jogadores que defendem o Manto Sagrado nesta temporada.</p>
+                    <p>Destaque: Calleri, Arboleda, James Rodríguez e Lucas Moura.</p>
+                    <a href="#">Ver elenco completo</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Página de História -->
+        <div id="history" class="page">
+            <h2>HISTÓRIA DO SÃO PAULO FUTEBOL CLUBE</h2>
+            
+            <div class="content">
+                <div class="card">
+                    <h3>Fundação</h3>
+                    <p>O São Paulo Futebol Clube foi fundado em 25 de janeiro de 1930, mas sua história remonta a 1900, com a fundação do Club Athlético Paulistano. O São Paulo é resultado da união entre atletas do Paulistano e da Associação Atlética das Palmeiras.</p>
+                    <p>As cores tradicionalmente adotadas são vermelho, preto e branco, que representam a força e a garra do clube.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Estádio do Morumbi</h3>
+                    <p>O Estádio Cícero Pompeu de Toledo, mais conhecido como Morumbi, foi inaugurado em 1960 e é um dos maiores estádios do Brasil, com capacidade para mais de 66.000 pessoas.</p>
+                    <p>O Morumbi já foi palco de grandes jogos e conquistas do Tricolor Paulista, além de shows e eventos importantes.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Conquistas Internacionais</h3>
+                    <p>O São Paulo é o único clube brasileiro a conquistar o mundo três vezes (1992, 1993 e 2005).</p>
+                    <p>Além dos Mundiais, o Tricolor possui três títulos da Copa Libertadores da América (1992, 1993 e 2005) e uma Copa Sul-Americana (2012).</p>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="card">
+                    <h3>Década de 90: O Primeiro Bicampeonato Mundial</h3>
+                    <p>Nos anos 90, o São Paulo viveu sua era de ouro com Telê Santana no comando. Com um futebol envolvente e eficiente, o time conquistou everything em 1992 e 1993: Paulistão, Libertadores e Mundial.</p>
+                    <p>Destaque para jogadores como Raí, Müller, Cafu, Palhinha, Zetti, entre outros.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Anos 2000: O Tricampeonato Mundial</h3>
+                    <p>Em 2005, sob o comando de Paulo Autuori, o São Paulo conquistou novamente a Libertadores e o Mundial, batendo o Liverpool por 1x0, gol de Mineiro.</p>
+                    <p>O time contava com Rogério Ceni, o maior goleiro artilheiro do mundo, Lugano, Mineiro, Danilo, Josué e Amoroso.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Maiores Clássicos</h3>
+                    <p>O São Paulo tem rivalidades históricas com Corinthians, Palmeiras e Santos. O San-São (São Paulo x Santos) é considerado por muitos o clássico mais técnico do futebol brasileiro.</p>
+                    <p>O clube também tem grande rivalidade com o Flamengo, especialmente após as finais de Libertadores e Mundial.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Página de Títulos -->
+        <div id="titles" class="page">
+            <h2>TÍTULOS DO SÃO PAULO</h2>
+            
+            <div class="content">
+                <div class="card">
+                    <h3>Competições Internacionais</h3>
+                    <ul class="trophy-list">
+                        <li>Mundial de Clubes da FIFA: 1992, 1993, 2005</li>
+                        <li>Copa Libertadores da América: 1992, 1993, 2005</li>
+                        <li>Copa Sul-Americana: 2012</li>
+                        <li>Recopa Sul-Americana: 1993, 1994</li>
+                        <li>Supercopa Sul-Americana: 1993</li>
+                        <li>Copa Conmebol: 1994</li>
+                        <li>Copa Master da Conmebol: 1996</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Competições Nacionais</h3>
+                    <ul class="trophy-list">
+                        <li>Campeonato Brasileiro: 1977, 1986, 1991, 2006, 2007, 2008</li>
+                        <li>Copa do Brasil: 2023</li>
+                        <li>Torneio Rio-São Paulo: 1931, 1943, 1945, 1946, 1948, 1953, 1954, 1957, 1960, 1961, 1962, 1964, 1965, 1966, 1970, 1971, 1973, 1980, 1985, 1987</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Competições Estaduais</h3>
+                    <ul class="trophy-list">
+                        <li>Campeonato Paulista: 1931, 1943, 1945, 1946, 1948, 1949, 1953, 1957, 1970, 1971, 1975, 1980, 1981, 1985, 1987, 1989, 1991, 1992, 1998, 2000, 2005, 2021</li>
+                        <li>Campeonato Paulista - Série A2: 1940</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="card">
+                    <h3>Outras Conquistas</h3>
+                    <ul class="trophy-list">
+                        <li>Torneio Charles Miller: 1952, 1953, 1954, 1965, 1966, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1980, 1981, 1982, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000</li>
+                        <li>Cidade de São Paulo: 1953, 1954, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Página de Ídolos -->
+        <div id="idols" class="page">
+            <h2>ÍDOLOS DO SÃO PAULO</h2>
+            
+            <div class="idolos-gallery">
+                <div class="idolo">
+                    <div class="idolo-img"></div>
+                    <h3>Rogério Ceni</h3>
+                    <p>Maior goleiro artilheiro do mundo. Jogou 1257 jogos e marcou 131 gols.</p>
+                </div>
+                
+                <div class="idolo">
+                    <div class="idolo-img"></div>
+                    <h3>Raí</h3>
+                    <p>Camisa 10 da conquista do bicampeonato mundial. Elegância e técnica.</p>
+                </div>
+                
+                <div class="idolo">
+                    <div class="idolo-img"></div>
+                    <h3>Telê Santana</h3>
+                    <p>Treinador do bicampeonato mundial. Implementou um futebol ofensivo e vistoso.</p>
+                </div>
+                
+                <div class="idolo">
+                    <div class="idolo-img"></div>
+                    <h3>Cafu</h3>
+                    <p>Lateral direito que surgiu no São Paulo e se tornou capitão da Seleção Brasileira.</p>
+                </div>
+                
+                <div class="idolo">
+                    <div class="idolo-img"></div>
+                    <h3>Müller</h3>
+                    <p>Artilheiro do time do bicampeonato mundial. Extremamente habilidoso.</p>
+                </div>
+                
+                <div class="idolo">
+                    <div class="idolo-img"></div>
+                    <h3>Leonidas</h3>
+                    <p>Conhecido como "Diamante Negro", foi um dos maiores artilheiros da história do clube.</p>
+                </div>
+                
+                <div class="idolo">
+                    <div class="idolo-img"></div>
+                    <h3>Canhoteiro</h3>
+                    <p>Maior artilheiro da história do São Paulo, com 306 gols marcados.</p>
+                </div>
+                
+                <div class="idolo">
+                    <div class="idolo-img"></div>
+                    <h3>Lugano</h3>
+                    <p>Zagueiro uruguaio, capitão do time do tricampeonato mundial em 2005.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Página de Contato -->
+        <div id="contact" class="page">
+            <h2>ENTRE EM CONTATO</h2>
+            
+            <div class="content">
+                <div class="card">
+                    <h3>Informações de Contato</h3>
+                    <p><strong>Endereço:</strong> Estádio do Morumbi - Praça Roberto Gomes Pedrosa, 1 - Morumbi, São Paulo - SP, 05653-070</p>
+                    <p><strong>Telefone:</strong> (11) 3749-8000</p>
+                    <p><strong>Email:</strong> contato@saopaulofc.net</p>
+                    <p><strong>Site oficial:</strong> <a href="https://www.saopaulofc.net">www.saopaulofc.net</a></p>
+                </div>
+                
+                <div class="card">
+                    <h3>Formulário de Contato</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nome:</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Assunto:</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensagem:</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 São Paulo Futebol Clube. Todos os direitos reservados.</p>
+            <p>Este site não é oficial e foi criado apenas para fins educacionais.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Esconde todas as páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostra a página selecionada
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll para o topo
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
